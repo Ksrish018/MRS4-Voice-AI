@@ -13,7 +13,7 @@
 | Languages | Hindi voice | ElevenLabs Turbo v2.5, Tripti - Calm and Clear | |
 | Languages | English keywords | Airtel, Xstream Fiber, account number, last four digits, router, fiber box, green cable, outage, ticket, technician | |
 | Calling | Noise cancellation | On, 85% | |
-| Engine | Endpointing | 400 ms | Callers read out long numbers |
+| Engine | Endpointing | 600 ms | Callers pause while reading long numbers. Was 400 ms |
 | Engine | Linear delay | 400 ms | |
 | Engine | Words before interrupting | 2 | |
 | Engine | User online check | After 10 seconds | |

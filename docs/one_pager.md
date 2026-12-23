@@ -5,14 +5,16 @@ Srish Kulkarni, Section A, MRS 4, 23 December 2026. Mock data. "Estimate" marks 
 ## Results
 - First full run: 15 of 19 text cases passed. All four failures were fixed and passed a retest.
 - Hardest failure: the agent accepted a third verification attempt and shared account details. Stronger prompt wording failed twice. The fix was a required attempt number in the tool, limited to 1 or 2. It then refused in both reruns.
-- A separate testing chat ran 13 cases: 11 passed. Two Critical failures, a ticket raised on a changed yes and a match claimed without a check, were fixed and passed one retest each. 29 cases, including all voice cases, are untested.
+- A separate testing chat ran 13 cases: 11 passed. Two Critical failures, a ticket raised on a changed yes and a match claimed without a check, were fixed and passed one retest each. 29 cases, including the voice cases, were not run in that round.
 
 ## Speed
 | Measure | Median | Slowest | Sample |
 |---|---|---|---|
 | Text reply | 1.1 seconds | 4.4 seconds (three system checks) | 24 replies |
 | One system check | 0.27 seconds | 0.28 seconds | 11 checks |
-| Voice reply | Not measured yet | Not measured yet | To be taken from Bolna Call History |
+| Phone reply, speech recognised to first sound | 0.73 seconds | 0.98 seconds | 11 replies, 2 calls |
+
+The end-of-speech pause adds about 0.6 seconds on the phone. System checks are not yet timed by phone. Change made: endpointing from 400 to 600 ms, so callers can pause between digits. Side effect: replies start about 0.2 seconds later.
 
 ## Cost per call
 | Item | Working | Amount |
@@ -35,7 +37,7 @@ Four weeks on 10% of "no internet" calls.
 - **No-go:** one disclosure to the wrong person, or one ticket raised without a clear yes.
 
 ## Limits and next fixes
-- Voice speed and a live phone transfer are untested. Next: five voice calls and one transfer.
+- No phone call has reached a ticket yet. The first two were blocked by a digit-counting fault, now fixed in chat tests. Next: repeat by phone, and test a transfer to a second phone.
 - The two-attempt limit should also sit in Airtel's own system.
 - GPT-4.1 mini retires on Bolna on 31 December 2026. Next: qualify a replacement on the same tests.
 

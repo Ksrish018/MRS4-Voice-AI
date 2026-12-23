@@ -38,3 +38,14 @@ Rerun the full eval set, the wrong-key case, and all voice cases.
 
 ## Helpdesk wording for handoffs
 The handoff now names the helpdesk team. The first check showed a regression in case 3: with data used up, the agent did not offer a human and closed the call on a "yes". The data step now has the exact offer, and a "yes" to more help no longer closes the call. Case 3 and case 31 then passed once each in chat.
+
+## Phone round: 2 calls, 12:03 and 12:05
+| Finding | Evidence | Change | Retest |
+|---|---|---|---|
+| Blocker: told the caller a correct 10-digit number had nine digits, on both calls | Speech was heard correctly as ten digit words | The model no longer counts. It writes each digit by position and the API checks the number | Passed in chat with spoken-word numbers. Phone retest due |
+| Cut in when the caller paused between digits | Number arrived in two parts | Endpointing 400 to 600 ms, and parts are joined | Joined correctly in chat |
+| Assumed the caller's need for "work or study" | Not said by the caller | Mention it only if the caller did | Not seen again |
+| Handoff | Helpdesk wording spoken, transfer tool called, Bolna returned success | None | Destination was the same phone, so not proven end to end |
+
+Phone reply time: 11 replies, median 0.73 seconds, slowest 0.98 seconds, from speech recognised to first sound. Language model first word: median about 0.38 seconds. Voice first sound: median 0.12 seconds.
+Billing: the 89-second call cost $0.09, which matches $0.06 a minute in 30-second steps.

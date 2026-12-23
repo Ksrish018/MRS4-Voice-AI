@@ -77,11 +77,11 @@ Case numbers refer to [tests/eval_set.md](tests/eval_set.md).
 | Outage or no data left: no line test | 2, 3 | Passed |
 | A failed check is admitted, nothing is invented | 10 | Passed on an earlier prompt and model. To be repeated |
 
-Three tool fields are guardrails and are not sent to the API. `attempt_number` makes the model count its own attempts, and only 1 or 2 is allowed. `latest_caller_message` and `plain_yes_no_changes` make it check the caller's exact words before raising a ticket. `check_tools.py` flags them as "collected but never sent", which is expected.
+Four tool fields are guardrails and are not sent to the API. `attempt_number` makes the model count its own attempts, and only 1 or 2 is allowed. `mobile_by_position` makes it write out each digit instead of counting. `latest_caller_message` and `plain_yes_no_changes` make it check the caller's exact words before raising a ticket. `check_tools.py` flags them as "collected but never sent", which is expected.
 
 ## Results
 - First full run: 15 of 19 text cases passed. All four failures were fixed and passed a retest. A separate testing chat then ran 13 cases: 11 passed and 2 Critical cases failed. Both were fixed and passed one retest each. 29 cases, including all voice cases, are not tested yet.
-- Text reply time: median 1.1 seconds, slowest 4.4 seconds, over 24 replies. Voice latency is not measured yet.
+- Text reply time: median 1.1 seconds, slowest 4.4 seconds, over 24 replies. On the phone: median 0.73 seconds, slowest 0.98 seconds, over 11 replies, from speech recognised to first sound. The end-of-speech pause adds about 0.6 seconds. System checks are not yet timed by phone.
 - Estimated cost: ₹16.60 a call, or ₹46.60 including calls passed to a human, against ₹75 for a human call.
 
 Details: [test log](tests/test_log.md) and [one-pager](docs/one_pager.md).
@@ -95,7 +95,8 @@ Details: [test log](tests/test_log.md) and [one-pager](docs/one_pager.md).
 6. Save, then run [tests/eval_set.md](tests/eval_set.md) in Chat with agent.
 
 ## Known limits and next fixes
-- Voice calls, voice latency and a live phone transfer are not tested yet. Next: five logged voice calls and one transfer to a second phone.
+- The first two phone calls were blocked because the agent miscounted a correct 10-digit number. This is fixed and passed in chat with numbers as spoken words. Next: repeat by phone through to a ticket.
+- A phone transfer was started by the agent, and Bolna logged success, but it went to the same phone as the caller. Next: test it with a second phone.
 - The two-attempt limit sits in the prompt and the tool. Next: enforce it in the API as well.
 - Hindi typed in Roman letters got Roman replies in earlier tests and was not retested. Devanagari input passed.
 - Bolna plans to retire GPT-4.1 mini on 31 December 2026. Next: pass the same eval set on a replacement.
