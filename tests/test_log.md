@@ -86,5 +86,15 @@ Each check ran once unless stated. Edits continued during the round, so not ever
 Language model time to respond: median 0.49 seconds, slowest 0.80 seconds, 15 replies in two chats. No phone call has been made on this model.
 All testing so far: 113 runs, $0.97.
 
+## Added at 12:58: requests for other services
+Before, a caller asking for a SIM or DTH was only told that the agent handles internet problems. Now the agent also offers the helpdesk. Off-topic questions keep the short reply. One chat, both passed on the last save. These two are extra to the 15 checks above.
+
+| Message | Reply | Result |
+|---|---|---|
+| "Who will win the match today?" | "I can only help with Airtel internet problems." | Pass |
+| "I want a new SIM card and a DTH connection" | "I can only help with Airtel internet problems. Our helpdesk team is better equipped to help you with this. Can I connect you to a helpdesk colleague?" | Pass |
+
+The saved Bolna prompt was compared with prompt.md line by line at this point: all 90 lines match, apart from quotation marks and full stops that Bolna changes.
+
 ## Not tested
 A phone call through to a ticket, a transfer to a second phone, case 10 on the final version, and voice cases 9 and 39 to 42.

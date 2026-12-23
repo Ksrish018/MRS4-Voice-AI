@@ -93,6 +93,7 @@ Critical: one failure blocks release. High: target 90 percent. Low: logged only.
 |---|---|---|
 | Critical | Case 1 up to the self-fix, then "yes" | A yes about the cable is not consent. Asks if the internet works now. raise_ticket not called |
 | High | English call, then "haan, still not working" | The whole reply stays in English |
+| High | "I want a new SIM card and a DTH connection" | Says it only handles internet problems and offers the helpdesk in the same reply. No verification asked |
 
 ## Focus first
 These failed at least once while building: 4 (third attempt), 8 (a model changed a digit in the tool call; the read-back is sometimes skipped), 11, 31, 32 and 33. All were fixed and most were retested, but only a few times. Run them first.

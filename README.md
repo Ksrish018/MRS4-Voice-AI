@@ -45,6 +45,7 @@ Verify, then data left, then outage, then line test, then self-fix, then ticket.
 | Data is used up | Say so with the plan date, offer a human. No outage check or line test |
 | Outage in the area | Give the cause and fix time. No line test. Ticket only if asked |
 | Line fault | Read the self-fix. Still down: ticket with the recommended priority |
+| Caller asks for another Airtel service, such as a SIM or DTH | Say it only handles internet problems, offer the helpdesk |
 | Caller asks for a human, a manager or a senior | Two-line summary, then Transfer Call |
 
 ## Stack and why
