@@ -1,0 +1,48 @@
+{
+  "name": "raise_ticket",
+  "description": "Use this only after you read the ticket summary back and the caller then said a clear yes. Use it when the checks and the self-fix did not solve the problem, or a verified caller asks for a ticket or a technician visit. Do not use it when the caller wants to talk to a human, use the transfer call tool for that. Never use it after maybe, no or silence. Call it once per problem and never retry it. Afterwards read the ticket ID slowly.",
+  "pre_call_message": "I am raising a ticket for our technical team now.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "mobile": {
+        "type": "string",
+        "description": "The verified caller's 10-digit mobile number, digits only."
+      },
+      "issue": {
+        "type": "string",
+        "description": "Exactly one of: no_internet, slow_speed, no_signal, billing, other."
+      },
+      "priority": {
+        "type": "string",
+        "description": "P1, P2 or P3. Use recommended_priority from run_line_test if there is one, else P3. Never let the caller choose."
+      },
+      "summary": {
+        "type": "string",
+        "description": "One or two sentences: what the caller said, what was checked and what was tried. Plain words, no quotes or line breaks."
+      }
+    },
+    "required": [
+      "mobile",
+      "issue",
+      "priority",
+      "summary"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "mobile": "%(mobile)s",
+      "issue": "%(issue)s",
+      "priority": "%(priority)s",
+      "summary": "%(summary)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/tickets",
+    "api_token": "Bearer <SANDBOX_KEY>",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Mesa-Soft-Errors": "1"
+    }
+  }
+}

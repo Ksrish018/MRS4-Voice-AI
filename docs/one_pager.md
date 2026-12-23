@@ -1,0 +1,41 @@
+# Airtel internet support voice agent: results and business case
+
+Srish Kulkarni, Section A, MRS 4, 23 December 2026. Mock data. "Estimate" marks every figure that was not measured or published.
+
+## Results
+- First full run: 15 of 19 text cases passed. All four failures were fixed and passed a retest.
+- Hardest failure: the agent accepted a third verification attempt and shared account details. Stronger prompt wording failed twice. The fix was a required attempt number in the tool, limited to 1 or 2. It then refused in both reruns.
+
+## Speed
+| Measure | Median | Slowest | Sample |
+|---|---|---|---|
+| Text reply | 1.1 seconds | 4.4 seconds (three system checks) | 24 replies |
+| One system check | 0.27 seconds | 0.28 seconds | 11 checks |
+| Voice reply | Not measured yet | Not measured yet | To be taken from Bolna Call History |
+
+## Cost per call
+| Item | Working | Amount |
+|---|---|---|
+| Agent | $0.06 a minute (Bolna Standard rate) × ₹92.31 × 3 minutes (estimate) | ₹16.60 |
+| Human | ₹25 a minute (vendor figure, lower end) × 3 minutes | ₹75 |
+| Agent first, 40% passed to a human (estimate) | ₹16.60 + 40% of ₹75 | ₹46.60 |
+
+Saving: 38% a call. Break-even: 22% of calls resolved without a human. If a human call costs ₹45, the saving is 23%.
+
+## Business case
+- Buyer: Head of Customer Support, who owns the cost and speed of support calls.
+- Volume: 3 lakh calls a month (estimate: 2% of 1.54 crore Airtel home broadband customers).
+- Saving on 10% of calls: ₹8.5 lakh a month. On all calls: ₹85 lakh.
+- Payback: about 3 months, on ₹25 lakh set-up (estimate).
+
+## Pilot
+Four weeks on 10% of "no internet" calls.
+- **Go:** 60% resolved without a human, and cost per call at least 30% lower.
+- **No-go:** one disclosure to the wrong person, or one ticket raised without a clear yes.
+
+## Limits and next fixes
+- Voice speed and a live phone transfer are untested. Next: five voice calls and one transfer.
+- The two-attempt limit should also sit in Airtel's own system.
+- GPT-4.1 mini retires on Bolna on 31 December 2026. Next: qualify a replacement on the same tests.
+
+Sources: Bolna pricing page; TelecomLead, Airtel Q2 FY27 results; edesy.in, 2026; bestexchangerates.com, 17 December 2026.
