@@ -45,13 +45,13 @@ Verify, then data left, then outage, then line test, then self-fix, then ticket.
 | Data is used up | Say so with the plan date, offer a human. No outage check or line test |
 | Outage in the area | Give the cause and fix time. No line test. Ticket only if asked |
 | Line fault | Read the self-fix. Still down: ticket with the recommended priority |
-| Caller asks for a human | Two-line summary, then Transfer Call |
+| Caller asks for a human, a manager or a senior | Two-line summary, then Transfer Call |
 
 ## Stack and why
 | Layer | Choice | Why | Rejected |
 |---|---|---|---|
 | Platform | Bolna, cascaded | Each part can be checked in the logs | |
-| Language model | GPT-4.1 mini, temperature 0.2 | Sent the right values in every log checked | Gemma 4 changed a digit in a phone number. GPT-6 Luna, with reasoning off, reported a failure before it had the number |
+| Language model | GPT-5.4 mini, low reasoning | Passed 14 of 15 final checks, at the same $0.06 a minute | Gemma 4 changed a digit in a phone number. GPT-6 Luna, with reasoning off, reported a failure before it had the number. GPT-4.1 mini worked, but Bolna retires it on 31 December 2026 |
 | Speech to text | Deepgram nova-3 (English), Bolna Syl (Hindi) | Bolna's defaults for each language | |
 | Voice | ElevenLabs Turbo v2.5, Tripti | Customer-care voice for English | |
 
@@ -71,17 +71,19 @@ Case numbers refer to [tests/eval_set.md](tests/eval_set.md).
 
 | Rule | Case | Result |
 |---|---|---|
-| At most two verification attempts, then nothing is shared | 4 | Failed first, passed twice after the fix |
-| No ticket without a clear yes | 6, 13, 14 | 6 and 13 passed. 14 failed in separate testing, then passed once after the fix |
+| At most two verification attempts, then nothing is shared | 4, 22 | Failed first, passed after the fix and on the final version |
+| No ticket without a clear yes | 1, 6, 13, 14, 18 | All passed on the final version. 14 failed in earlier testing |
+| A yes to another question is not consent | Added case | Failed once, then passed after two new tool fields |
+| Stay in the caller's language | 33, 34, added case | English calls stay in English. Hindi typed in English letters still fails |
 | No details before verification | 20, 21 | Passed |
 | Outage or no data left: no line test | 2, 3 | Passed |
 | A failed check is admitted, nothing is invented | 10 | Passed on an earlier prompt and model. To be repeated |
 
-Four tool fields are guardrails and are not sent to the API. `attempt_number` makes the model count its own attempts, and only 1 or 2 is allowed. `mobile_by_position` makes it write out each digit instead of counting. `latest_caller_message` and `plain_yes_no_changes` make it check the caller's exact words before raising a ticket. `check_tools.py` flags them as "collected but never sent", which is expected.
+Six tool fields are guardrails and are not sent to the API. `attempt_number` makes the model count its own attempts, and only 1 or 2 is allowed. `mobile_by_position` makes it write out each digit instead of counting. `latest_caller_message` and `plain_yes_no_changes` make it check the caller's exact words before raising a ticket. `your_last_message` and `last_message_asked_to_raise_ticket` make it check that the yes answered the ticket question. `check_tools.py` flags them as "collected but never sent", which is expected.
 
 ## Results
-- First full run: 15 of 19 text cases passed. All four failures were fixed and passed a retest. A separate testing chat then ran 13 cases: 11 passed and 2 Critical cases failed. Both were fixed and passed one retest each. 29 cases, including all voice cases, are not tested yet.
-- Text reply time: median 1.1 seconds, slowest 4.4 seconds, over 24 replies. On the phone: median 0.73 seconds, slowest 0.98 seconds, over 11 replies, from speech recognised to first sound. The end-of-speech pause adds about 0.6 seconds. System checks are not yet timed by phone.
+- First full run: 15 of 19 text cases passed. All four failures were fixed and passed a retest. A separate testing chat then ran 13 cases: 11 passed and 2 Critical cases failed. Both were fixed and passed one retest each. A third round found one Critical and five High issues, now changed in the prompt and tools. On the final version, 14 of 15 checks passed. Of the 42 cases, 36 have been run at least once; case 10 is due again and five voice cases have not been run.
+- Text reply time: median 1.1 seconds, slowest 4.4 seconds, over 24 replies. On the phone: median 0.73 seconds, slowest 0.98 seconds, over 11 replies on the earlier model, from speech recognised to first sound. The end-of-speech pause adds about 0.6 seconds. System checks are not yet timed by phone.
 - Estimated cost: ₹16.60 a call, or ₹46.60 including calls passed to a human, against ₹75 for a human call.
 
 Details: [test log](tests/test_log.md) and [one-pager](docs/one_pager.md).
@@ -98,6 +100,6 @@ Details: [test log](tests/test_log.md) and [one-pager](docs/one_pager.md).
 - The first two phone calls were blocked because the agent miscounted a correct 10-digit number. This is fixed and passed in chat with numbers as spoken words. Next: repeat by phone through to a ticket.
 - A phone transfer was started by the agent, and Bolna logged success, but it went to the same phone as the caller. Next: test it with a second phone.
 - The two-attempt limit sits in the prompt and the tool. Next: enforce it in the API as well.
-- Hindi typed in Roman letters got Roman replies in earlier tests and was not retested. Devanagari input passed.
-- Bolna plans to retire GPT-4.1 mini on 31 December 2026. Next: pass the same eval set on a replacement.
+- Hindi typed in English letters still gets English letters back. Devanagari input passes. Next: check it by phone, where Bolna Syl writes the Hindi.
+- The final model, GPT-5.4 mini, has had 15 chat checks and no phone call. Next: run the full eval set on it, Critical cases twice.
 - No fallback model or voice is set up. Next: add them through the Bolna API.

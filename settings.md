@@ -4,9 +4,9 @@
 |---|---|---|---|
 | Agent | Voice engine | Cascaded | Each step can be checked |
 | Agent | Default language | English, with Hindi added | Starts in English, moves to Hindi when asked or detected |
-| Intelligence | Model | openai, gpt-4.1-mini | Most reliable tool values in our tests |
-| Intelligence | Temperature | 0.2 | Same facts in the same words |
-| Intelligence | Tokens per reply | 300 | Room for Devanagari |
+| Intelligence | Model | openai, gpt-5.4-mini | Bolna retires gpt-4.1-mini on 31 December 2026. Same Standard rate, $0.06 a minute |
+| Intelligence | Reasoning effort, verbosity | Low, Low | Short replies. Bolna fixes temperature at 1 for this model |
+| Intelligence | Tokens per reply | 700 | Room for reasoning and Devanagari |
 | Languages | English speech to text | Deepgram nova-3 | |
 | Languages | English voice | ElevenLabs Turbo v2.5, Tripti - Data-Trained Customer Care | |
 | Languages | Hindi speech to text | Bolna Syl | |

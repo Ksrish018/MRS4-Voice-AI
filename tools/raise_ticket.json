@@ -5,6 +5,17 @@
   "parameters": {
     "type": "object",
     "properties": {
+      "your_last_message": {
+        "type": "string",
+        "description": "Copy your own last message to the caller word for word. It must hold the ticket summary and the question about raising this ticket."
+      },
+      "last_message_asked_to_raise_ticket": {
+        "type": "string",
+        "enum": [
+          "true"
+        ],
+        "description": "Allowed only if your_last_message asked the caller about raising this ticket. If it asked them to try a fix, to check a cable or whether the internet works, their yes is not consent. Do not call this tool. Ask if the internet works now, or say the summary and ask."
+      },
       "latest_caller_message": {
         "type": "string",
         "description": "Copy the latest caller message word for word."
@@ -42,10 +53,12 @@
       },
       "summary": {
         "type": "string",
-        "description": "One or two sentences: what the caller said, what was checked and what was tried. Plain words, no quotes or line breaks."
+        "description": "One or two sentences: what the caller said, what was checked and what was tried. Plain words, no quotes or line breaks. If the caller said it happened before, start with Repeat problem: and what they said."
       }
     },
     "required": [
+      "your_last_message",
+      "last_message_asked_to_raise_ticket",
       "latest_caller_message",
       "plain_yes_no_changes",
       "mobile",

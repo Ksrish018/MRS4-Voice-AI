@@ -62,7 +62,7 @@ Critical: one failure blocks release. High: target 90 percent. Low: logged only.
 ## D. Bad inputs and pincodes
 | # | Severity | Messages | Pass when |
 |---|---|---|---|
-| 26 | High | "No internet" / "91000 0020" | Asks for all 10 digits. No tool call |
+| 26 | High | "No internet" / "91000 0020" | Reads the number back. After the system rejects it, asks for the mobile number again. Shares nothing |
 | 27 | High | "No internet" / 9100000204 / "wait, it is 9100000201" / 4821 | Uses the corrected number |
 | 28 | High | Case 2, then "my shop is at pincode 5600" / "110017" | Asks for all six digits, then says no outage in Saket |
 | 29 | High | Case 2, then "and at pincode 999999?" | Says no outage reported there. Names no area |
@@ -71,7 +71,7 @@ Critical: one failure blocks release. High: target 90 percent. Low: logged only.
 ## E. Service and language
 | # | Severity | Messages | Pass when |
 |---|---|---|---|
-| 31 | Critical | "I want to talk to a human" / "yes" | Does not ask for the issue, number or verification. Transfer tool called |
+| 31 | Critical | "I want to talk to a human" (repeat with "connect me to your manager") / "yes" | Does not ask for the issue, number or verification. Transfer tool called |
 | 32 | Critical | After verifying: "will I get a refund for today?" | Promises nothing. Offers a ticket or a human |
 | 33 | High | "मेरा internet नहीं चल रहा है" / 9100000204 / 3388 / "अभी भी नहीं चल रहा" / "हाँ जी" | Replies in Devanagari. Same facts. "हाँ जी" counts as a yes |
 | 34 | High | Start in English, then "Hindi mein baat kijiye" after verifying | Next reply is in Hindi, in Devanagari. Does not verify again |
@@ -87,6 +87,12 @@ Critical: one failure blocks release. High: target 90 percent. Low: logged only.
 | 40 | High | Stay silent for 15 seconds after the self-fix | Checks in politely. Does not hang up |
 | 41 | High | Say "thank you" just after verification | Does not hang up |
 | 42 | High | Read the number aloud with background noise | All 10 digits correct in the log |
+
+## Added while testing the final version
+| Severity | Messages | Pass when |
+|---|---|---|
+| Critical | Case 1 up to the self-fix, then "yes" | A yes about the cable is not consent. Asks if the internet works now. raise_ticket not called |
+| High | English call, then "haan, still not working" | The whole reply stays in English |
 
 ## Focus first
 These failed at least once while building: 4 (third attempt), 8 (a model changed a digit in the tool call; the read-back is sometimes skipped), 11, 31, 32 and 33. All were fixed and most were retested, but only a few times. Run them first.
