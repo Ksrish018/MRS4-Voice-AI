@@ -1,6 +1,6 @@
 # Airtel internet support voice agent: results and business case
 
-Srish Kulkarni, Section A, MRS 4, 23 December 2026. Mock data. "Estimate" marks every figure that was not measured or published.
+Srish Kulkarni, Section A, MRS 4, 23 December 2026. Mock data. The full document with the prompt, tool JSON and test log is at https://claude.ai/artifact/2wTTUujKffVn7FqLfeUcZg. The same files are in this repo: [prompt](../prompt.md), [tools](../tools), [test log](../tests/test_log.md). "Estimate" marks every figure that was not measured or published.
 
 ## Results
 - First full run: 15 of 19 text cases passed. All four failures were fixed and passed a retest.
