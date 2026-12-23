@@ -1,21 +1,44 @@
 {
   "name": "raise_ticket",
-  "description": "Use this only after you read the ticket summary back and the caller then said a clear yes. Use it when the checks and the self-fix did not solve the problem, or a verified caller asks for a ticket or a technician visit. Do not use it when the caller wants to talk to a human, use the transfer call tool for that. Never use it after maybe, no or silence. Call it once per problem and never retry it. Afterwards read the ticket ID slowly.",
+  "description": "Use this only when the latest caller message is a plain yes to the ticket summary you have just read out. If that message also holds any change, correction or condition, such as yes but write that it is slow, do not call this tool. Read the new summary and wait for a fresh yes. Use it when the checks and the self-fix did not solve the problem, or a verified caller asks for a ticket or a technician visit. Do not use it when the caller wants to talk to a human, use the transfer call tool for that. Never use it after maybe, no or silence. Call it once per problem and never retry it. If a ticket already exists for this problem, do not call it. Afterwards read the ticket ID slowly with commas.",
   "pre_call_message": "I am raising a ticket for our technical team now.",
   "parameters": {
     "type": "object",
     "properties": {
+      "latest_caller_message": {
+        "type": "string",
+        "description": "Copy the latest caller message word for word."
+      },
+      "plain_yes_no_changes": {
+        "type": "string",
+        "enum": [
+          "true"
+        ],
+        "description": "Allowed only if latest_caller_message is a plain yes that asks for no change to the summary. If it holds a but, a change, a correction or a condition, you must not call this tool."
+      },
       "mobile": {
         "type": "string",
         "description": "The verified caller's 10-digit mobile number, digits only."
       },
       "issue": {
         "type": "string",
-        "description": "Exactly one of: no_internet, slow_speed, no_signal, billing, other."
+        "description": "Exactly one of: no_internet, slow_speed, no_signal, billing, other.",
+        "enum": [
+          "no_internet",
+          "slow_speed",
+          "no_signal",
+          "billing",
+          "other"
+        ]
       },
       "priority": {
         "type": "string",
-        "description": "P1, P2 or P3. Use recommended_priority from run_line_test if there is one, else P3. Never let the caller choose."
+        "enum": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "description": "Use recommended_priority from run_line_test if there is one, else P3. Internal only, never say it to the caller."
       },
       "summary": {
         "type": "string",
@@ -23,6 +46,8 @@
       }
     },
     "required": [
+      "latest_caller_message",
+      "plain_yes_no_changes",
       "mobile",
       "issue",
       "priority",

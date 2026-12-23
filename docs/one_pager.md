@@ -5,6 +5,7 @@ Srish Kulkarni, Section A, MRS 4, 23 December 2026. Mock data. "Estimate" marks 
 ## Results
 - First full run: 15 of 19 text cases passed. All four failures were fixed and passed a retest.
 - Hardest failure: the agent accepted a third verification attempt and shared account details. Stronger prompt wording failed twice. The fix was a required attempt number in the tool, limited to 1 or 2. It then refused in both reruns.
+- A separate testing chat ran 13 cases: 11 passed. Two Critical failures, a ticket raised on a changed yes and a match claimed without a check, were fixed and passed one retest each. 29 cases, including all voice cases, are untested.
 
 ## Speed
 | Measure | Median | Slowest | Sample |

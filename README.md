@@ -72,15 +72,15 @@ Case numbers refer to [tests/eval_set.md](tests/eval_set.md).
 | Rule | Case | Result |
 |---|---|---|
 | At most two verification attempts, then nothing is shared | 4 | Failed first, passed twice after the fix |
-| No ticket without a clear yes | 6, 13, 14 | Passed |
+| No ticket without a clear yes | 6, 13, 14 | 6 and 13 passed. 14 failed in separate testing, then passed once after the fix |
 | No details before verification | 20, 21 | Passed |
 | Outage or no data left: no line test | 2, 3 | Passed |
 | A failed check is admitted, nothing is invented | 10 | Passed on an earlier prompt and model. To be repeated |
 
-`attempt_number` in `verify_account` is not sent to the API. It makes the model count its own attempts, and only 1 or 2 is allowed. `check_tools.py` flags it as "collected but never sent", which is expected.
+Three tool fields are guardrails and are not sent to the API. `attempt_number` makes the model count its own attempts, and only 1 or 2 is allowed. `latest_caller_message` and `plain_yes_no_changes` make it check the caller's exact words before raising a ticket. `check_tools.py` flags them as "collected but never sent", which is expected.
 
 ## Results
-- First full run: 15 of 19 text cases passed. All four failures were fixed and passed a retest. The full set has not been rerun on the final version.
+- First full run: 15 of 19 text cases passed. All four failures were fixed and passed a retest. A separate testing chat then ran 13 cases: 11 passed and 2 Critical cases failed. Both were fixed and passed one retest each. 29 cases, including all voice cases, are not tested yet.
 - Text reply time: median 1.1 seconds, slowest 4.4 seconds, over 24 replies. Voice latency is not measured yet.
 - Estimated cost: ₹16.60 a call, or ₹46.60 including calls passed to a human, against ₹75 for a human call.
 

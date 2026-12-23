@@ -23,3 +23,15 @@ Also passed after the first run: pincode 5600 then 110017.
 
 ## Still to do on the final version
 Rerun the full eval set, the wrong-key case, and all voice cases.
+
+## Separate testing chat: 11 of 13 passed, 29 not tested
+| Failed or noted | Change | Retest |
+|---|---|---|
+| Case 14, Critical: raised a ticket on "yes, but write that it is slow" | Tool now needs the caller's exact words and a plain yes with no changes. Prompt says a yes with a change is not a yes | Passed once in English. In Hindi it also asked again |
+| Case 4, Critical: said digits did not match without checking again | Second digits must always be checked before any reply about them | Passed once |
+| Said P2 or "priority two" to the caller | Priority is internal. The caller hears how serious it is | Passed once |
+| Read out plan data in Hindi | Verification reply no longer includes plan details | Passed once |
+| Wrong reason for refusing a second ticket | Says a ticket is already raised | Passed once |
+| Asked for the digits twice in one reply | One question once per reply | Not seen again |
+| Ticket ID without commas | Always commas | Passed once |
+| "Help is on the way" in the closing | Fixed closing wording. The first retest said "help will come", so the wording was tightened again | Not retested after the last change |
