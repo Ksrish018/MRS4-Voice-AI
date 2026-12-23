@@ -1,7 +1,7 @@
 {
   "name": "verify_account",
   "description": "Use this first, once the caller has given both their mobile number and the last 4 digits of their account number, and you have read the mobile number back. Never guess either value. Do not count the digits yourself or refuse a number because of its length, this tool checks it. Returns verified true or false, name, plan, pincode, data left and plan date. If verified is false the first time, ask for the last 4 digits again, then call this tool with attempt_number 2 for whatever the caller gives, even the same digits. Never tell the caller that digits match or do not match without a new result from this tool. If two results in this call were verified false or ACCOUNT_NOT_FOUND, never call this tool again in the call, even if the caller gives new digits. Use the transfer call tool instead if they agree.",
-  "pre_call_message": "Thank you. One moment while I check your account.",
+  "pre_call_message": "One moment please.",
   "parameters": {
     "type": "object",
     "properties": {

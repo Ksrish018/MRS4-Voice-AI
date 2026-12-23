@@ -96,5 +96,22 @@ Before, a caller asking for a SIM or DTH was only told that the agent handles in
 
 The saved Bolna prompt was compared with prompt.md line by line at this point: all 90 lines match, apart from quotation marks and full stops that Bolna changes.
 
+## Voice call at 13:05, GPT-5.4 mini: first voice call to reach a ticket
+Web call, 2 min 30 s, case 1. Speech was heard correctly, the ten digits were read back correctly, all four system calls returned 200, and ticket AT-43078 was raised after a clear yes.
+
+| Measure | Value |
+|---|---|
+| Reply time, speech recognised to first sound | Median 0.82 seconds, worst 1.68 seconds, 8 replies |
+| One system check | About 0.55 seconds, 4 calls |
+| Last digits heard to line-test result spoken | 12.1 seconds, covered by waiting lines |
+| Clear yes to ticket request | 8.8 seconds |
+| Billed | $0.1375 |
+
+| Issue found | Change | Retest in chat |
+|---|---|---|
+| Asked for a yes twice, because "yes please raise it and tell me how much time" was read as a changed yes | A question, thanks or complaint beside a yes is not a change | Passed: ticket AT-49088, time answered. "Yes, but write that it is slow" still asks again |
+| Each check waited for a long spoken line to finish | Waiting lines cut to three to five words | Voice only. To be timed on the next call |
+| Repeated the summary after the yes, before raising the ticket | Raise it straight away, with only the short waiting line | Passed |
+
 ## Not tested
-A phone call through to a ticket, a transfer to a second phone, case 10 on the final version, and voice cases 9 and 39 to 42.
+A telephone call through to a ticket on the final version, a transfer to a second phone, case 10 on the final version, and voice cases 9 and 39 to 42.

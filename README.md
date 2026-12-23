@@ -59,10 +59,10 @@ Verify, then data left, then outage, then line test, then self-fix, then ticket.
 ## Tools
 | Tool | Method | Filler line | If it fails |
 |---|---|---|---|
-| verify_account | GET | "Thank you. One moment while I check your account." | Try once more, then a human |
-| check_outage | GET | "Let me check for any network issue in your area." | Try once more, then a human |
-| run_line_test | POST | "I am running a quick test on your line. This takes a moment." | Try once more, then a human |
-| raise_ticket | POST | "I am raising a ticket for our technical team now." | Never repeated. No ID given, human offered |
+| verify_account | GET | "One moment please." | Try once more, then a human |
+| check_outage | GET | "Checking your area now." | Try once more, then a human |
+| run_line_test | POST | "Now testing your line." | Try once more, then a human |
+| raise_ticket | POST | "Raising it now." | Never repeated. No ID given, human offered |
 | Transfer Call | Bolna built-in | "I am connecting you to our helpdesk team now. Please stay on the line." | Not tested by phone yet |
 
 The spoken failure line is: "Sorry, our system is not responding right now."
@@ -84,7 +84,7 @@ Six tool fields are guardrails and are not sent to the API. `attempt_number` mak
 
 ## Results
 - First full run: 15 of 19 text cases passed. All four failures were fixed and passed a retest. A separate testing chat then ran 13 cases: 11 passed and 2 Critical cases failed. Both were fixed and passed one retest each. A third round found one Critical and five High issues, now changed in the prompt and tools. On the final version, 14 of 15 checks passed. Of the 42 cases, 36 have been run at least once; case 10 is due again and five voice cases have not been run.
-- Text reply time: median 1.1 seconds, slowest 4.4 seconds, over 24 replies. On the phone: median 0.73 seconds, slowest 0.98 seconds, over 11 replies on the earlier model, from speech recognised to first sound. The end-of-speech pause adds about 0.6 seconds. System checks are not yet timed by phone.
+- Text reply time: median 1.1 seconds, slowest 4.4 seconds, over 24 replies. On the phone: median 0.73 seconds, slowest 0.98 seconds, over 11 replies on the earlier model, from speech recognised to first sound. The end-of-speech pause adds about 0.6 seconds. On the final model, one full web call took 2 minutes 30 seconds and reached a ticket: median reply 0.82 seconds, worst 1.68 seconds, over 8 replies.
 - Estimated cost: ₹16.60 a call, or ₹46.60 including calls passed to a human, against ₹75 for a human call.
 
 Details: [test log](tests/test_log.md) and [one-pager](docs/one_pager.md).
@@ -98,9 +98,9 @@ Details: [test log](tests/test_log.md) and [one-pager](docs/one_pager.md).
 6. Save, then run [tests/eval_set.md](tests/eval_set.md) in Chat with agent.
 
 ## Known limits and next fixes
-- The first two phone calls were blocked because the agent miscounted a correct 10-digit number. This is fixed and passed in chat with numbers as spoken words. Next: repeat by phone through to a ticket.
+- The first two phone calls were blocked because the agent miscounted a correct 10-digit number. This is fixed and passed in chat with numbers as spoken words. A web call has since reached a ticket. Next: repeat over the telephone network.
 - A phone transfer was started by the agent, and Bolna logged success, but it went to the same phone as the caller. Next: test it with a second phone.
 - The two-attempt limit sits in the prompt and the tool. Next: enforce it in the API as well.
 - Hindi typed in English letters still gets English letters back. Devanagari input passes. Next: check it by phone, where Bolna Syl writes the Hindi.
-- The final model, GPT-5.4 mini, has had 15 chat checks and no phone call. Next: run the full eval set on it, Critical cases twice.
+- The final model, GPT-5.4 mini, has had 15 chat checks and one full voice call. Next: a telephone call, then run the full eval set on it, Critical cases twice.
 - No fallback model or voice is set up. Next: add them through the Bolna API.

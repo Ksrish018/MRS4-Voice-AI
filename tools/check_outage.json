@@ -1,7 +1,7 @@
 {
   "name": "check_outage",
   "description": "Use this right after verify_account returns verified true and data_left_gb is more than 0, when the caller has no internet, no signal or a slow connection. Do not use it when data_left_gb is 0. If outage is true, tell the caller the cause and fix time and do not troubleshoot.",
-  "pre_call_message": "Let me check for any network issue in your area.",
+  "pre_call_message": "Checking your area now.",
   "parameters": {
     "type": "object",
     "properties": {

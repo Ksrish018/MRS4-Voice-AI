@@ -16,9 +16,9 @@ Srish Kulkarni, Section A, MRS 4, 23 December 2026. Mock data. "Estimate" marks 
 | Text reply | 1.1 seconds | 4.4 seconds (three system checks) | 24 replies |
 | One system check | 0.27 seconds | 0.28 seconds | 11 checks |
 | Phone reply, speech recognised to first sound | 0.73 seconds | 0.98 seconds | 11 replies, 2 calls, earlier model |
-| Final model, time to respond | 0.49 seconds | 0.80 seconds | 15 replies in chat |
+| Voice reply, final model | 0.82 seconds | 1.68 seconds | 8 replies, 1 web call |
 
-The end-of-speech pause adds about 0.6 seconds on the phone. System checks are not yet timed by phone. Change made: endpointing from 400 to 600 ms, so callers can pause between digits. Side effect: replies start about 0.2 seconds later.
+The end-of-speech pause adds about 0.6 seconds on the phone. A system check takes about 0.55 seconds on a voice call. The full web call took 2 minutes 30 seconds, reached ticket AT-43078 and was billed $0.1375. Change made: endpointing from 400 to 600 ms, so callers can pause between digits. Side effect: replies start about 0.2 seconds later.
 
 ## Cost per call
 | Item | Working | Amount |
@@ -49,8 +49,8 @@ Four weeks on 10% of "no internet" calls.
 - **No-go:** one disclosure to the wrong person, or one ticket raised without a clear yes.
 
 ## Limits and next fixes
-- No phone call has reached a ticket yet. The first two were blocked by a digit-counting fault, now fixed in chat tests. Next: repeat by phone, and test a transfer to a second phone.
+- A web call has reached a ticket. The two earlier telephone calls were blocked by a digit-counting fault, since fixed. Next: repeat by telephone, and test a transfer to a second phone.
 - The two-attempt limit should also sit in Airtel's own system.
-- Bolna retires GPT-4.1 mini on 31 December 2026, so the agent now runs on GPT-5.4 mini at the same rate. Next: the full eval set and phone calls on it.
+- Bolna retires GPT-4.1 mini on 31 December 2026, so the agent now runs on GPT-5.4 mini at the same rate. Next: the full eval set on it.
 
 Sources: Bolna pricing page; TelecomLead, Airtel Q2 FY27 results; edesy.in, 2026; bestexchangerates.com, 17 December 2026.

@@ -1,7 +1,7 @@
 {
   "name": "raise_ticket",
-  "description": "Use this only when the latest caller message is a plain yes to the ticket summary you have just read out. If that message also holds any change, correction or condition, such as yes but write that it is slow, do not call this tool. Read the new summary and wait for a fresh yes. Use it when the checks and the self-fix did not solve the problem, or a verified caller asks for a ticket or a technician visit. Do not use it when the caller wants to talk to a human, use the transfer call tool for that. Never use it after maybe, no or silence. Call it once per problem and never retry it. If a ticket already exists for this problem, do not call it. Afterwards read the ticket ID slowly with commas.",
-  "pre_call_message": "I am raising a ticket for our technical team now.",
+  "description": "Use this only when the latest caller message is a plain yes to the ticket summary you have just read out. If that message also holds any change, correction or condition, such as yes but write that it is slow, do not call this tool. Read the new summary and wait for a fresh yes. A yes that comes with a question, thanks or a complaint, such as yes and how long will it take, is still a plain yes. Call this tool at once and answer the question afterwards. Use it when the checks and the self-fix did not solve the problem, or a verified caller asks for a ticket or a technician visit. Do not use it when the caller wants to talk to a human, use the transfer call tool for that. Never use it after maybe, no or silence. Call it once per problem and never retry it. If a ticket already exists for this problem, do not call it. Afterwards read the ticket ID slowly with commas.",
+  "pre_call_message": "Raising it now.",
   "parameters": {
     "type": "object",
     "properties": {
@@ -25,7 +25,7 @@
         "enum": [
           "true"
         ],
-        "description": "Allowed only if latest_caller_message is a plain yes that asks for no change to the summary. If it holds a but, a change, a correction or a condition, you must not call this tool."
+        "description": "Allowed only if latest_caller_message is a plain yes that asks for no change to the summary. If it holds a but, a change, a correction or a condition, you must not call this tool. A question, thanks or a complaint beside the yes is not a change."
       },
       "mobile": {
         "type": "string",
