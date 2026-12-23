@@ -62,7 +62,7 @@ Verify, then data left, then outage, then line test, then self-fix, then ticket.
 | check_outage | GET | "Let me check for any network issue in your area." | Try once more, then a human |
 | run_line_test | POST | "I am running a quick test on your line. This takes a moment." | Try once more, then a human |
 | raise_ticket | POST | "I am raising a ticket for our technical team now." | Never repeated. No ID given, human offered |
-| Transfer Call | Bolna built-in | "I am connecting you to a colleague now. Please stay on the line." | Not tested by phone yet |
+| Transfer Call | Bolna built-in | "I am connecting you to our helpdesk team now. Please stay on the line." | Not tested by phone yet |
 
 The spoken failure line is: "Sorry, our system is not responding right now."
 
