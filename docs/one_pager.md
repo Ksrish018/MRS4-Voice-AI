@@ -27,7 +27,15 @@ The end-of-speech pause adds about 0.6 seconds on the phone. System checks are n
 | Human | ₹25 a minute (vendor figure, lower end) × 3 minutes | ₹75 |
 | Agent first, 40% passed to a human (estimate) | ₹16.60 + 40% of ₹75 | ₹46.60 |
 
-Saving: 38% a call. Break-even: 22% of calls resolved without a human. If a human call costs ₹45, the saving is 23%.
+Saving: 38% a call. Break-even: 22% of calls resolved without a human. If a human call costs ₹45, the saving is 23%. If only 50% of calls are resolved, the saving is 28%.
+
+| Estimate | Why this number |
+|---|---|
+| 3-minute call | Spoken at 130 words a minute, our outage transcript takes about 1.4 minutes and our line-fault transcript about 3.8 |
+| 60% resolved | 6 of the 12 pack scenarios can end without a human, which is 50%. We assume more, because outages and cable faults should be more common in real calls |
+| ₹25 lakh set-up | ₹10 lakh to connect four live systems, ₹5 lakh telephony, ₹5 lakh security review, ₹5 lakh testing |
+
+Supervision cost is not included.
 
 ## Business case
 - Buyer: Head of Customer Support, who owns the cost and speed of support calls.
