@@ -32,6 +32,9 @@ Rerun the full eval set, the wrong-key case, and all voice cases.
 | Said P2 or "priority two" to the caller | Priority is internal. The caller hears how serious it is | Passed once |
 | Read out plan data in Hindi | Verification reply no longer includes plan details | Passed once |
 | Wrong reason for refusing a second ticket | Says a ticket is already raised | Passed once |
-| Asked for the digits twice in one reply | One question once per reply | Not seen again |
+| Asked for the digits twice in one reply | One question once per reply | Seen again once in the helpdesk check. Still open |
 | Ticket ID without commas | Always commas | Passed once |
 | "Help is on the way" in the closing | Fixed closing wording. The first retest said "help will come", so the wording was tightened again | Not retested after the last change |
+
+## Helpdesk wording for handoffs
+The handoff now names the helpdesk team. The first check showed a regression in case 3: with data used up, the agent did not offer a human and closed the call on a "yes". The data step now has the exact offer, and a "yes" to more help no longer closes the call. Case 3 and case 31 then passed once each in chat.
